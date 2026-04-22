@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RG Studies | Your Personal Guru</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --orange: #ff6f00; /* Vedantu style orange */
+            --blue: #002e5b;
+            --bg: #f8f9fa;
+        }
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: var(--bg); color: #333; }
+        
+        /* Navbar */
+        nav { background: white; padding: 15px 50px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .logo { color: var(--orange); font-size: 24px; font-weight: bold; text-transform: uppercase; }
+        
+        /* Search Section */
+        .hero { background: var(--blue); color: white; padding: 60px 20px; text-align: center; }
+        .search-box { margin-top: 20px; max-width: 600px; margin-left: auto; margin-right: auto; position: relative; }
+        .search-box input { width: 100%; padding: 15px 20px; border-radius: 30px; border: none; font-size: 18px; box-sizing: border-box;}
+        .search-box i { position: absolute; right: 20px; top: 15px; color: #777; font-size: 20px; }
+
+        /* Subject Cards */
+        .container { max-width: 1100px; margin: 40px auto; padding: 20px; }
+        .section-title { font-size: 28px; margin-bottom: 20px; border-left: 5px solid var(--orange); padding-left: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .subject-card { background: white; padding: 30px 20px; border-radius: 15px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: 0.3s; cursor: pointer; }
+        .subject-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .subject-card i { font-size: 40px; color: var(--orange); margin-bottom: 15px; }
+        .subject-card h4 { margin: 10px 0; font-size: 20px; }
+
+        footer { background: white; padding: 20px; text-align: center; margin-top: 50px; border-top: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">RG STUDIES</div>
+</nav>
+
+<div class="hero">
+    <h1>Kya padhna chahte ho?</h1>
+    <div class="search-box">
+        <input type="text" placeholder="Search topics, chapters, or notes...">
+        <i class="fa fa-search"></i>
+    </div>
+</div>
+
+<div class="container">
+    <div class="section-title">Explore Subjects</div>
+    <div class="grid">
+        <div class="subject-card">
+            <i class="fa-solid fa-flask"></i>
+            <h4>Science</h4>
+        </div>
+        <div class="subject-card">
+            <i class="fa-solid fa-calculator"></i>
+            <h4>Maths</h4>
+        </div>
+        <div class="subject-card">
+            <i class="fa-solid fa-landmark"></i>
+            <h4>SST</h4>
+        </div>
+        <div class="subject-card">
+            <i class="fa-solid fa-language"></i>
+            <h4>English</h4>
+        </div>
+        <div class="subject-card">
+            <i class="fa-solid fa-book"></i>
+            <h4>Hindi</h4>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>RG Studies - Developed by <b>Guru Prasad</b></p>
+</footer>
+
+</body>
+</html>
