@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RG Studies | One-Stop Science</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --brand: #ff6f00; --dark: #002e5b; --bg: #f4f7f9; }
+        body { font-family: 'Poppins', sans-serif; margin: 0; background: var(--bg); overflow-x: hidden; }
+        
+        nav { background: white; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .logo { color: var(--brand); font-size: 1.2rem; font-weight: 800; text-decoration: none; }
+
+        .header-section { background: var(--dark); color: white; padding: 40px 20px; text-align: center; }
+        select { padding: 12px 25px; border-radius: 30px; border: none; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        .chapter-card { 
+            background: white; padding: 20px; border-radius: 12px; display: flex; 
+            justify-content: space-between; align-items: center; margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s;
+        }
+        .chapter-card:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        
+        /* Modal (Notes Popup) */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); }
+        .modal-content { background: white; margin: 5% auto; padding: 30px; border-radius: 15px; width: 80%; max-width: 700px; max-height: 80vh; overflow-y: auto; position: relative; }
+        .close { position: absolute; right: 20px; top: 15px; font-size: 30px; cursor: pointer; color: #777; }
+        
+        .notes-text { line-height: 1.8; color: #333; }
+        .notes-text h2 { color: var(--brand); }
+
+        .btn-read { background: var(--brand); color: white; padding: 8px 15px; border-radius: 5px; font-weight: bold; }
+
+        footer { text-align: center; padding: 20px; color: #777; }
+    </style>
+</head>
+<body>
+
+<nav><a href="index.html" class="logo">RG STUDIES</a></nav>
+
+<div class="header-section">
+    <h1>All Classes Science Notes</h1>
+    <select id="classSelect" onchange="loadChapters()">
+        <option value="10">Class 10</option>
+        <option value="9" selected>Class 9</option>
+        <option value="8">Class 8</option>
+        <option value="1">Class 1 (EVS)</option>
+    </select>
+</div>
+
+<div class="container" id="chapterList"></div>
+
+<div id="notesModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div id="notesDisplay" class="notes-text"></div>
+    </div>
+</div>
+
+<script>
+    // Database with Content
+    const data = [
+        { 
+            class: "9", 
+            title: "Matter in Our Surroundings", 
+            content: "<h2>Matter</h2><p>Anything that has mass and occupies space is called matter.</p><ul><li>Particles of matter are very small.</li><li>They have space between them.</li><li>They are continuously moving.</li></ul>"
+        },
+        { 
+            class: "10", 
+            title: "Chemical Reactions", 
+            content: "<h2>Chemical Reactions</h2><p>Process where new substances with new properties are formed.</p><p>Example: 2H2 + O2 -> 2H2O</p>"
+        }
+    ];
+
+    function loadChapters() {
+        const val = document.getElementById('classSelect').value;
+        const list = document.getElementById('chapterList');
+        list.innerHTML = "";
+        
+        const filtered = data.filter(item => item.class === val);
+        filtered.forEach((ch, index) => {
+            list.innerHTML += `
+                <div class="chapter-card" onclick="openNotes('${ch.title}')">
+                    <div>
+                        <h3>${ch.title}</h3>
+                        <span>Science | Class ${ch.class}</span>
+                    </div>
+                    <div class="btn-read">Read</div>
+                </div>`;
+        });
+    }
+
+    function openNotes(title) {
+        const chapter = data.find(c => c.title === title);
+        document.getElementById('notesDisplay').innerHTML = chapter.content;
+        document.getElementById('notesModal').style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById('notesModal').style.display = "none";
+    }
+
+    window.onload = loadChapters;
+</script>
+
+</body>
+  </html>
+  
